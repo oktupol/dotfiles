@@ -1,0 +1,25 @@
+# Maintainer: Sebastian Wieland
+pkgname=oktupol-scanpdf
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Scan pages with SANE and merge them into one small PDF"
+arch=('any')
+url="https://github.com/oktupol/scanpdf"
+license=('MIT')
+depends=('bash' 'sane' 'imagemagick' 'ncurses')
+makedepends=('git')
+optdepends=('kitty: inline page previews while scanning')
+# Pinned to an upstream tag: to update, point #tag= at the new release and bump
+# pkgver to match. sha256sums is SKIP because the tag already pins the content.
+# Upstream is private, so building needs a GitHub SSH key.
+source=(
+	"git+ssh://git@github.com/oktupol/scanpdf.git#tag=v1.0.0"
+)
+sha256sums=(
+	'SKIP'
+)
+
+package() {
+	install -Dm0755 "$srcdir/scanpdf/scanpdf.sh" "$pkgdir/usr/bin/scanpdf"
+	install -Dm0644 "$srcdir/scanpdf/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

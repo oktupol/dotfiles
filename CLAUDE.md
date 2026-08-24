@@ -12,6 +12,7 @@ Personal dotfiles for an Arch Linux + Sway (Wayland) desktop. Configuration live
 - `./install_dependencies.sh` — `pacman -S` the desktop stack (sway, waybar, wofi, kitty, etc.) and clone Powerlevel10k into oh-my-zsh's custom themes.
 - `git submodule update --init` — Fetch oh-my-zsh (it is a git submodule at `home/.oh-my-zsh`, not tracked content).
 - Build a custom package: `cd packages/<name> && makepkg -si`. After editing a packaged source file, regenerate hashes with `updpkgsums` (or `makepkg -g`) and bump `pkgver`/`pkgrel` in the `PKGBUILD`, since `sha256sums` are checked at build time.
+- `packages/scanpdf` is the exception: its source is a tag-pinned git URL with `sha256sums=('SKIP')`, so updating it means tagging a release upstream, pointing `#tag=` at it and matching `pkgver` — no `updpkgsums`. Upstream is private, so building needs a GitHub SSH key.
 
 ## Symlink model (important when adding files)
 
@@ -49,4 +50,4 @@ The Sway session is systemd-driven, which is why the pieces live in three places
 
 ## Packages (`packages/`)
 
-Locally maintained Arch packages (prefix `oktupol-`) installed via `makepkg`, used for system-level tweaks that don't belong in `home/` — getty/login behavior and a systemd sleep hook for nouveau. Built artifacts (`src/`, `pkg/`, `*.tar.zst`) are gitignored.
+Locally maintained Arch packages (prefix `oktupol-`) installed via `makepkg`, used for system-level tweaks that don't belong in `home/` — getty/login behavior, a systemd sleep hook for nouveau, and `scanpdf`, which packages a standalone tool from its own upstream repo rather than symlinking it into `home/.bin`. Built artifacts (`src/`, `pkg/`, `*.tar.zst`) are gitignored.
