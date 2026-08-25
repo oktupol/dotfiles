@@ -5,3 +5,4 @@ packages/*/*.tar.zst
 
 home/.bin/mount_paperless
 packages/scanpdf/scanpdf
+packages/editpdf/editpdf

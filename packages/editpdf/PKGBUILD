@@ -1,0 +1,25 @@
+# Maintainer: Sebastian Wieland
+pkgname=oktupol-editpdf
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Interactive kitty-terminal TUI for splitting, deleting and reordering PDF pages"
+arch=('any')
+url="https://github.com/oktupol/editpdf"
+license=('MIT')
+depends=('python' 'poppler' 'qpdf' 'kitty')
+makedepends=('git')
+# Pinned to an upstream tag: to update, point #tag= at the new release and bump
+# pkgver to match. sha256sums is SKIP because the tag already pins the content.
+# Upstream is private, so building needs a GitHub SSH key.
+source=(
+	"git+ssh://git@github.com/oktupol/editpdf.git#tag=v1.0.0"
+)
+sha256sums=(
+	'SKIP'
+)
+
+package() {
+	install -Dm0755 "$srcdir/editpdf/editpdf" "$pkgdir/usr/bin/editpdf"
+	install -Dm0644 "$srcdir/editpdf/editpdf.1" "$pkgdir/usr/share/man/man1/editpdf.1"
+	install -Dm0644 "$srcdir/editpdf/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
