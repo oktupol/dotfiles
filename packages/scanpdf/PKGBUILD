@@ -1,26 +1,32 @@
 # Maintainer: Sebastian Wieland
 pkgname=oktupol-scanpdf
-pkgver=1.0.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Scan pages with SANE and merge them into one small PDF"
 arch=('any')
 url="https://github.com/oktupol/scanpdf"
 license=('MIT')
-depends=('bash' 'sane' 'imagemagick' 'ncurses')
-makedepends=('git')
+depends=('python' 'sane' 'imagemagick')
+makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 optdepends=('kitty: inline page previews while scanning')
 # Pinned to an upstream tag: to update, point #tag= at the new release and bump
 # pkgver to match. sha256sums is SKIP because the tag already pins the content.
 # Upstream is private, so building needs a GitHub SSH key.
 source=(
-	"git+ssh://git@github.com/oktupol/scanpdf.git#tag=v1.0.1"
+	"git+ssh://git@github.com/oktupol/scanpdf.git#tag=v2.0.0"
 )
 sha256sums=(
 	'SKIP'
 )
 
+build() {
+	cd "$srcdir/scanpdf"
+	python -m build --wheel --no-isolation
+}
+
 package() {
-	install -Dm0755 "$srcdir/scanpdf/scanpdf" "$pkgdir/usr/bin/scanpdf"
-	install -Dm0644 "$srcdir/scanpdf/scanpdf.1" "$pkgdir/usr/share/man/man1/scanpdf.1"
-	install -Dm0644 "$srcdir/scanpdf/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+	cd "$srcdir/scanpdf"
+	python -m installer --destdir="$pkgdir" dist/*.whl
+	install -Dm0644 scanpdf.1 "$pkgdir/usr/share/man/man1/scanpdf.1"
+	install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
