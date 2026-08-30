@@ -19,7 +19,7 @@ set $term kitty -d "$(sway_get_focused_cwd)"
 # Preferred browser
 set $browser firefox
 # Preferred e-mail client
-set $email proton-mail
+set $email thunderbird
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
