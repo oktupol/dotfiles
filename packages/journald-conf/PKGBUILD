@@ -1,0 +1,22 @@
+# This is an example PKGBUILD file. Use this as a start to creating your own,
+# and remove these comments. For more information, see 'man PKGBUILD'.
+# NOTE: Please fill out the license field for your package! If it is unknown,
+# then please put 'unknown'.
+
+# Maintainer: Sebastian Wieland <sebasti@nwie.land>
+pkgname=oktupol-journald-conf
+pkgver=1
+pkgrel=1
+pkgdesc="Journald-Configuration for my own computer"
+arch=('any')
+url="https://github.com/oktupol"
+license=('MIT')
+groups=()
+depends=('systemd')
+source=("system-max-use.conf")
+sha256sums=('45365b687a0a4cbb327366acab024301c10bd2b01b8932cdcf1b44f734d2013f')
+
+
+package() {
+	install -Dm0644 system-max-use.conf "$pkgdir/etc/systemd/journald.conf.d/system-max-use.conf"
+}
