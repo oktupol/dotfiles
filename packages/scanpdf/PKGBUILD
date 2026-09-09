@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Wieland
 pkgname=oktupol-scanpdf
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Scan pages with SANE and merge them into one small PDF"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('kitty: inline page previews while scanning')
 # pkgver to match. sha256sums is SKIP because the tag already pins the content.
 # Upstream is private, so building needs a GitHub SSH key.
 source=(
-	"git+ssh://git@github.com/oktupol/scanpdf.git#tag=v2.0.1"
+	"git+ssh://git@github.com/oktupol/scanpdf.git#tag=v$pkgver"
 )
 sha256sums=(
 	'SKIP'
