@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Wieland
 pkgname=oktupol-scanpdf
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Scan pages with SANE and merge them into one small PDF"
 arch=('any')
