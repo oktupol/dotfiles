@@ -1,0 +1,20 @@
+# Maintainer: Sebastian Wieland
+pkgname=oktupol-nouveau-blacklist
+pkgver=1
+pkgrel=1
+pkgdesc="Blacklist the nouveau driver to fix hanging poweroff"
+arch=('any')
+url="https://github.com/oktupol"
+license=('MIT')
+depends=('kmod')
+conflicts=('oktupol-nouveau-sleep-hook')
+source=(
+	'blacklist-nouveau.conf'
+)
+sha256sums=(
+	'7cb6a488aa9f26ef55a5ef23f359c366022bd8d7b00515e9cb7889432c3c09d0'
+)
+
+package() {
+	install -Dm0644 blacklist-nouveau.conf "$pkgdir/usr/lib/modprobe.d/blacklist-nouveau.conf"
+}
